@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.python-version
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables (secrets)
+.env
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# DigitalOcean local generated files only
+.do/*.local
+
+# IDE
+.vscode/
+.idea/
