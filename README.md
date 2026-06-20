@@ -111,7 +111,6 @@ pytest
 
 Use source-based deployment.
 
-- Build command: `pip install -r requirements.txt`
 - Run command: `uvicorn app.main:app --host 0.0.0.0 --port ${PORT}`
 - Health check path: `/health`
 
@@ -120,11 +119,7 @@ Compatibility notes:
 - `requirements.txt` contains runtime-only dependencies for deployment.
 - `requirements-dev.txt` includes local/test dependencies.
 - `pydantic` is pinned to a modern compatible range (`>=2.11,<3`) to avoid old `pydantic-core` builds on newer Python runtimes.
-- Python is pinned to `3.11.9` in three places for App Platform compatibility:
-  - `.do/app.yaml` via `BP_PYTHON_VERSION` (buildpack override)
-  - `.python-version`
-  - `runtime.txt`
-- `.do/app.yaml` also sets `PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1` at build time as a safety fallback when a wheel is unavailable.
+- Python is pinned via `.python-version` and set to `3.13` so App Platform can apply the latest secure patch release automatically.
 
 If deployment logs still show Python `3.14`, ensure the app is using the repo `.do/app.yaml` spec and trigger a full redeploy from the latest commit.
 
