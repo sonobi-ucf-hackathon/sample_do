@@ -6,9 +6,10 @@ from uuid import uuid4
 
 from app.models.event_record import EventRecord
 from app.schemas.event import EventIn
+from app.storage.store import EventStore
 
 
-class InMemoryEventStore:
+class InMemoryEventStore(EventStore):
     def __init__(self) -> None:
         self._events: list[EventRecord] = []
         self._lock = Lock()
@@ -38,5 +39,5 @@ class InMemoryEventStore:
 _STORE = InMemoryEventStore()
 
 
-def get_event_store() -> InMemoryEventStore:
+def get_event_store() -> EventStore:
     return _STORE

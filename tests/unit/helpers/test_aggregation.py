@@ -2,9 +2,9 @@ from datetime import datetime, timezone
 
 import pytest
 
+from app.helpers.aggregation import aggregate_counts_by_type
 from app.schemas.event import EventIn
-from app.services.aggregation import aggregate_counts_by_type
-from app.services.event_store import get_event_store
+from app.storage.in_memory_event_store import get_event_store
 
 
 def test_aggregate_counts_by_type_filters_window() -> None:
@@ -50,3 +50,13 @@ def test_aggregate_counts_by_type_rejects_invalid_range() -> None:
         )
 
     assert str(exc_info.value) == "start_time must be <= end_time"
+
+
+def test_aggregate_counts_by_type_returns_empty_for_empty_window() -> None:
+    counts = aggregate_counts_by_type(
+        start_time=datetime(2026, 6, 19, 10, 0, 0, tzinfo=timezone.utc),
+        end_time=datetime(2026, 6, 19, 10, 5, 0, tzinfo=timezone.utc),
+        events=[],
+    )
+
+    assert counts == {}

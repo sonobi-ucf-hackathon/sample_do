@@ -1,7 +1,8 @@
 from datetime import datetime, timezone
 
 from app.schemas.event import EventIn
-from app.services.event_store import InMemoryEventStore
+from app.storage.in_memory_event_store import InMemoryEventStore, get_event_store
+from app.storage.store import EventStore
 
 
 def test_add_event_returns_record() -> None:
@@ -35,3 +36,16 @@ def test_list_events_returns_copy() -> None:
     events.clear()
 
     assert len(store.list_events()) == 1
+
+
+def test_in_memory_store_implements_event_store_contract() -> None:
+    store = InMemoryEventStore()
+
+    assert isinstance(store, EventStore)
+
+
+def test_get_event_store_returns_singleton_instance() -> None:
+    store_a = get_event_store()
+    store_b = get_event_store()
+
+    assert store_a is store_b

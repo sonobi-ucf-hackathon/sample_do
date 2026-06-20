@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.services.event_store import get_event_store
+from app.storage.in_memory_event_store import get_event_store
 
 
 def test_get_stats_returns_counts_by_type() -> None:

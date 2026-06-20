@@ -22,6 +22,9 @@ htmlcov/
 # DigitalOcean local generated files only
 .do/*.local
 
+# Local runtime data
+data/
+
 # IDE
 .vscode/
 .idea/

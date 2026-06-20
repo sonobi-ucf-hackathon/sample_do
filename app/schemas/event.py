@@ -29,3 +29,7 @@ class EventStatsResponse(BaseModel):
     start_time: datetime
     end_time: datetime
     counts: dict[str, int]
+
+
+class HealthResponse(BaseModel):
+    status: str
