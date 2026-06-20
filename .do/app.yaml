@@ -6,12 +6,10 @@ services:
       branch: main
       deploy_on_push: true
       repo: sonobi-ucf-hackathon/sample_do
-    run_command: uvicorn app.main:app --host 0.0.0.0 --port ${PORT}
+    run_command: uvicorn app.main:app --host 0.0.0.0 --port 8080
     http_port: 8080
     health_check:
       http_path: /health
-    instance_count: 1
-    instance_size_slug: basic-xxs
     envs:
       - key: APP_ENV
         scope: RUN_AND_BUILD_TIME

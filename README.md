@@ -111,7 +111,7 @@ pytest
 
 Use source-based deployment.
 
-- Run command: `uvicorn app.main:app --host 0.0.0.0 --port ${PORT}`
+- Run command: `uvicorn app.main:app --host 0.0.0.0 --port 8080`
 - Health check path: `/health`
 
 Compatibility notes:
