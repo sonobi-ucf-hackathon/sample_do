@@ -23,6 +23,48 @@ Production-minded event ingestion API with in-memory storage, dependency-injecte
 - [app/core/request_context.py](app/core/request_context.py) stores per-request correlation context for logs.
 - [app/helpers](app/helpers) and [app/utils](app/utils) are reserved for non-domain helper/utility code so services stay domain-focused.
 
+## Boot And App Creation
+
+1. Runtime entrypoint
+The app starts with `uvicorn app.main:app` from [Procfile](Procfile). The root [main.py](main.py) is a compatibility shim that imports the same app object.
+
+2. App factory execution
+At import time, [app/main.py](app/main.py) calls `create_app()` and builds the FastAPI instance.
+
+3. Logging setup
+`create_app()` calls `configure_logging()` in [app/core/logging.py](app/core/logging.py), which sets log level/format and injects `request_id` into log records.
+
+4. Middleware registration
+`RequestContextMiddleware` from [app/core/middleware.py](app/core/middleware.py) is added to the app so every HTTP request gets an `X-Request-ID` (existing header or generated UUID).
+
+5. Routing and error handling
+The router from [app/api/handlers.py](app/api/handlers.py) is mounted, and global exception handlers from [app/core/errors.py](app/core/errors.py) are registered.
+
+## Business Logic Flow
+
+### `POST /events`
+
+1. FastAPI validates request payload using `EventIn` in [app/schemas/event.py](app/schemas/event.py).
+2. Dependency injection in [app/dependencies.py](app/dependencies.py) provides `EventIngestionService`.
+3. [app/services/ingestion_service.py](app/services/ingestion_service.py) delegates to `EventStore.add_event`.
+4. [app/storage/in_memory_event_store.py](app/storage/in_memory_event_store.py) creates an `EventRecord` and appends it under a lock.
+5. Handler returns `201` with `EventIngestResponse` from [app/api/handlers.py](app/api/handlers.py).
+
+### `GET /stats`
+
+1. FastAPI parses and validates `start_time` and `end_time` query params in [app/api/handlers.py](app/api/handlers.py).
+2. Dependency injection in [app/dependencies.py](app/dependencies.py) provides `EventStatsService`.
+3. [app/services/stats_service.py](app/services/stats_service.py) reads all events from the store.
+4. [app/helpers/aggregation.py](app/helpers/aggregation.py) filters by time window and aggregates counts by type.
+5. Handler returns `EventStatsResponse`; invalid windows become `400 HTTP_ERROR`.
+
+### Request And Response Lifecycle
+
+1. Middleware sets request context (`request_id`) before route execution.
+2. Route/service/store logic executes.
+3. Exception handlers in [app/core/errors.py](app/core/errors.py) shape validation, HTTP, and unexpected errors consistently.
+4. Middleware appends `X-Request-ID` to the response headers and clears request context.
+
 ## Source/Test Layout
 
 The test tree mirrors the application tree so each logic-bearing source module has a matching unit test module.

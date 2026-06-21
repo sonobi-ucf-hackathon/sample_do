@@ -182,7 +182,6 @@ Current status:
 
 1. Completed: structured logging and request correlation middleware are implemented.
 2. Completed: runtime config is centralized in [app/core/config.py](app/core/config.py).
-3. Partially completed: storage abstraction is in place with SQLite backing; next is adding a second backend.
 3. Partially completed: storage abstraction is in place with in-memory backing; next is adding a persistent backend.
 4. Completed: failure-path tests were expanded for invalid ranges, empty windows, and store-write failures.
 5. Completed: CI workflow was added in [.github/workflows/ci.yml](.github/workflows/ci.yml).
