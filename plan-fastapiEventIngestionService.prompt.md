@@ -58,6 +58,12 @@ Configure logging, exception handling, request ID middleware, a health endpoint,
 8. Add tests
 Cover unit behavior for the store and aggregation and integration behavior for the API endpoints.
 
+Execution commands:
+- `pytest -q`
+- `pytest tests/unit -q`
+- `pytest tests/integration -q`
+- `./scripts/smoke_test.sh http://localhost:8000`
+
 9. Prepare DigitalOcean deployment
 Set the build and run commands, environment variables, and health check path so the app can be deployed from source.
 
@@ -66,6 +72,11 @@ Record that v1 is in-memory only and explain how to move to persistent storage l
 
 11. Add automation workflow
 Add CI to run tests and smoke checks consistently on push and pull request.
+
+Workflow behavior:
+- Trigger on `push`
+- Trigger on `pull_request`
+- Execute tests, app startup, and smoke checks via [.github/workflows/ci.yml](.github/workflows/ci.yml)
 
 ### Files to Copy into a New Project
 
@@ -166,6 +177,7 @@ A CI workflow runs tests and smoke checks for consistent validation.
 6. Deployment on DigitalOcean App Platform succeeds from source.
 7. Each logic-bearing source module has at least one corresponding unit test module.
 8. Unit test folders mirror source folders for easier navigation.
+9. Smoke test passes against a running local server.
 
 ### Reuse Notes
 

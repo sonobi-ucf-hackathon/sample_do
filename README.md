@@ -172,11 +172,43 @@ Response headers include `X-Request-ID`.
 
 ## Testing
 
+Run all tests:
+
 ```bash
 pytest -q
 ```
 
+Run only unit tests:
+
+```bash
+pytest tests/unit -q
+```
+
+Run only integration tests:
+
+```bash
+pytest tests/integration -q
+```
+
+Run one integration file:
+
+```bash
+pytest tests/integration/test_stats_api.py -q
+```
+
+Run smoke test against local app:
+
+```bash
+./scripts/smoke_test.sh http://localhost:8000
+```
+
 CI automation is defined in [.github/workflows/ci.yml](.github/workflows/ci.yml) and runs unit/integration tests plus the smoke script.
+
+Trigger GitHub automation:
+
+1. Push to any branch to run CI on `push`.
+2. Open a pull request to run CI on `pull_request`.
+3. Review results in GitHub Actions for the `CI` workflow.
 
 ## DigitalOcean App Platform
 

@@ -122,6 +122,17 @@ Add a lightweight workflow under .github/workflows/ci.yml:
 - start app
 - run smoke checks
 
+Recommended verification commands during implementation:
+- pytest -q
+- pytest tests/unit -q
+- pytest tests/integration -q
+- ./scripts/smoke_test.sh http://localhost:8000
+
+GitHub automation behavior to expect:
+- CI runs on push
+- CI runs on pull_request
+- workflow name: CI
+
 ## Time-Boxed Execution Plan (3 Hours)
 0:00-0:20
 - Scaffold project structure
@@ -161,6 +172,7 @@ Build a production-minded FastAPI event ingestion service from scratch using the
 - All baseline endpoints implemented
 - Validation and error envelopes consistent
 - Unit + integration tests passing
+- Smoke test passes against running app
 - Middleware, logging, and health check in place
 - DigitalOcean run configuration ready
 - README includes architecture and trade-offs
